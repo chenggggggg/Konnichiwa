@@ -56,25 +56,13 @@ nav.horizontal-menu.horizontal-menu--desktop, .horizontal-menu-container.horizon
     background-color: #bf8065 !important;
 }
 
-/* Ensure the parent container is positioned relatively */
-.horizontal-menu-item--parent {
-    position: relative !important;
+.horizontal-menu-container.horizontal-desktop .horizontal-menu-parent>.horizontal-menu-item.horizontal-menu-item--hover>.horizontal-menu-subParent.horizontal-menu-subParent--left {
+    right: 150px !important;
+    left: auto !important;
 }
 
-/* Position the submenu absolutely relative to the parent container */
-.horizontal-menu-subParent {
-    position: absolute !important;
-    top: 100% !important; /* Aligns the top of the submenu with the bottom of the parent container */
-    left: 0 !important; /* Aligns the left side of the submenu with the left side of the parent container */
-    background-color: white !important; /* Background color for visibility */
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1) !important; /* Optional: Add some shadow for better visibility */
-    z-index: 1000 !important; /* Ensures the submenu is above other content */
-    display: none !important; /* Initially hide the submenu */
-}
-
-/* Show the submenu when the parent has the hover class */
-.horizontal-menu-item--parent.horizontal-menu-item--hover .horizontal-menu-subParent {
-    display: block !important;
+.horizontal-menu-container.horizontal-desktop .horizontal-menu-item.horizontal-menu-item--hover>a {
+    background-color: #d28f5c !important;
 }
 
 .horizontal-menu-container.horizontal-desktop 
@@ -110,10 +98,6 @@ nav.horizontal-menu.horizontal-menu--desktop, .horizontal-menu-container.horizon
 /* Product page navigation */
 .ec-link {
     color: #8b4513 !important;
-}
-
-.ec-link a:hover {
-    color: green !important;
 }
 
 .breadcrumbs__delimiter {
