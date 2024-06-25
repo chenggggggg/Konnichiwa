@@ -1,7 +1,7 @@
 export function AboutUsSection() {
     return (
         <div className="bg-sakura-pink text-hinoki-wood flex flex-col items-center justify-center py-20">
-            <div className="container max-w-sm sm:max-w-md lg:max-w-4xl mx-auto">
+            <div className="container max-w-sm sm:max-w-md lg:max-w-4xl mx-auto px-10 sm:px-0">
                 <div className="p-5">
                     <h2 className="text-2xl text-center font-bold mb-3">Ons Team</h2>
                     <p>

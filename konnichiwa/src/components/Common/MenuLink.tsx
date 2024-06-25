@@ -23,7 +23,7 @@ export function MenuLink({ pageLink, backgroundUrl, label, isMobile, isShrunk, o
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
         >
-            <p className={`menu-text text-center font-black tracking-tight transition-size duration-300 ease-in-out ${isShrunk ? 'text-xl' : 'text-2xl md:text-4xl xl:text-6xl'}`}>
+            <p className={`menu-text text-center font-black text-white tracking-tight transition-size duration-300 ease-in-out ${isShrunk ? 'text-xl' : 'text-2xl md:text-4xl xl:text-6xl'}`}>
                 {label}
             </p>
         </a>

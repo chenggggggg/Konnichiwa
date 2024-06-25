@@ -6,7 +6,7 @@ import envelopeIcon from '/images/envelope.svg';
 export function ContactSection() {
     return (
         <div className="bg-sakura-pink text-hinoki-wood flex justify-center items-center">
-            <div className="container max-w-sm sm:max-w-md mx-auto py-20">
+            <div className="container max-w-sm sm:max-w-md mx-auto py-20 px-10">
                 <div className="workshop-list divide-y divide-solid">
                     <div className="workshop-item text-center py-10 divide-y-2 divide-flamingo-pink">
                         <div className="py-5">
@@ -29,7 +29,7 @@ export function ContactSection() {
                                 </a>
                             </div>
 
-                            <div className="text-lg font-bold py-3">Follow us on social media</div>
+                            <div className="text-lg font-bold py-3">Volg ons op social media</div>
                             {/* Instagram Button */}
                             <button className="p-2 rounded-full">
                                 <a href="https://www.instagram.com/konnichi_wa_utrecht/" target="_blank">

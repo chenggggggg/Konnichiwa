@@ -1,5 +1,5 @@
 import konnichiwaLogo from '/images/logo-white.png';
-import footerVideo from '../../assets/videos/footer.mov';
+import footerVideo from '../../assets/videos/footer.mp4';
 import instagramLogo from '/images/instagram.svg';
 import facebookLogo from '/images/facebook.svg';
 import geoAltIcon from '/images/geo-alt.svg';
@@ -9,16 +9,18 @@ import envelopeIcon from '/images/envelope.svg';
 export function Footer() {
     return (
         <footer className="relative font-body z-0">
-            <video
-                id="background-video"
-                loop
-                autoplay
-                muted
-                className="absolute inset-0 w-full h-full object-cover blur-sm z-0"
-            >
-                <source src={footerVideo} type="video/mp4" />
-                Your browser does not support the video tag.
-            </video>
+            <div className="video-wrapper">
+                <video
+                    id="background-video"
+                    loop
+                    autoPlay
+                    muted
+                    className="absolute inset-0 w-full h-full object-cover"
+                >
+                    <source src={footerVideo} type="video/mp4" />
+                    Your browser does not support the video tag.
+                </video>
+            </div>
             {/* Overlay div with hinoki-wood color */}
             <div className="absolute inset-0 bg-sakura-pink opacity-40 z-10"></div>
             <div className="container relative text-hinoki-wood w-2/3 sm:w-1/2 lg:w-full lg:max-w-4xl xl:max-w-6xl mx-auto py-20 z-20">
@@ -28,23 +30,27 @@ export function Footer() {
                         <div className="py-3">
                             <h1 className="font-black text-lg border-flamingo-pink border-b-2">Sushi keuken</h1>
                             <table className="w-full py-5">
-                                <tr>
-                                    <td className="text-left pr-4">ma-do</td>
-                                    <td className="flex justify-end">16:00 - 22:00</td>
-                                </tr>
-                                <tr>
-                                    <td className="text-left pr-4">vr-zo</td>
-                                    <td className="flex justify-end">12:00 - 22:00</td>
-                                </tr>
+                                <tbody>
+                                    <tr>
+                                        <td className="text-left pr-4">ma-do</td>
+                                        <td className="flex justify-end">16:00 - 22:00</td>
+                                    </tr>
+                                    <tr>
+                                        <td className="text-left pr-4">vr-zo</td>
+                                        <td className="flex justify-end">12:00 - 22:00</td>
+                                    </tr>
+                                </tbody>
                             </table>
                         </div>
                         <div className="py-3">
                             <h1 className="font-black text-lg border-flamingo-pink border-b-2">Teppanyaki keuken</h1>
                             <table className="w-full py-5">
-                                <tr>
-                                    <td className="text-left pr-4">dagelijks</td>
-                                    <td className="flex justify-end">17:00 - 22:00</td>
-                                </tr>
+                                <tbody>
+                                    <tr>
+                                        <td className="text-left pr-4">dagelijks</td>
+                                        <td className="flex justify-end">17:00 - 22:00</td>
+                                    </tr>
+                                </tbody>
                             </table>
                         </div>
                     </div>
@@ -53,22 +59,22 @@ export function Footer() {
                         <p>Proef de verfijnde kunst van Japans dineren, waar elke hap een ontdekking is!</p>
                         <div className="flex justify-center space-x-2 mx-auto pt-5">
                             {/* Instagram Button */}
-                            <button className="p-2 rounded-full shadow-lg transition-all duration-300 ease-in-out hover:bg-sakura-pink focus:outline-none focus:ring-2 focus:ring-sakura-pink focus:ring-opacity-50">
-                                <a href="https://www.instagram.com/konnichi_wa_utrecht/" target="_blank">
+                            <button className="p-2 rounded-full shadow-none transition-all duration-300 ease-in-out hover:bg-sakura-pink focus:outline-none focus:ring-2 focus:ring-sakura-pink focus:ring-opacity-50">
+                                <a href="https://www.instagram.com/konnichi_wa_utrecht/" target="_blank" rel="noopener noreferrer">
                                     <img src={instagramLogo} alt="Instagram" className="h-6 w-6" />
                                 </a>
                             </button>
 
                             {/* Facebook Button */}
-                            <button className="p-2 rounded-full shadow-lg transition-all duration-300 ease-in-out hover:bg-sakura-pink focus:outline-none focus:ring-2 focus:ring-sakura-pink focus:ring-opacity-50">
-                                <a href="https://www.facebook.com/Konnichiwa.Japansrestaurant/" target="_blank">
+                            <button className="p-2 rounded-full shadow-none transition-all duration-300 ease-in-out hover:bg-sakura-pink focus:outline-none focus:ring-2 focus:ring-sakura-pink focus:ring-opacity-50">
+                                <a href="https://www.facebook.com/Konnichiwa.Japansrestaurant/" target="_blank" rel="noopener noreferrer">
                                     <img src={facebookLogo} alt="Facebook" className="h-6 w-6" />
                                 </a>
                             </button>
 
                             {/* Email Button */}
-                            <button className="p-2 rounded-full shadow-lg transition-all duration-300 ease-in-out hover:bg-sakura-pink focus:outline-none focus:ring-2 focus:ring-sakura-pink focus:ring-opacity-50">
-                                <a href="mailto:info@konnichiwa.nl" target="_blank">
+                            <button className="p-2 rounded-full shadow-none transition-all duration-300 ease-in-out hover:bg-sakura-pink focus:outline-none focus:ring-2 focus:ring-sakura-pink focus:ring-opacity-50">
+                                <a href="mailto:info@konnichiwa.nl" target="_blank" rel="noopener noreferrer">
                                     <img src={envelopeIcon} alt="Email" className="h-6 w-6" />
                                 </a>
                             </button>
@@ -88,16 +94,16 @@ export function Footer() {
                         </a>
                         <h1 className="font-black text-2xl py-5 text-center">Parkeren</h1>
                         <p>
-                            Dichtsbijzijnde parkeergarages zijn <a class="underline transition-all duration-300 ease-in-out hover:text-flamingo-pink"
+                            Dichtsbijzijnde parkeergarages zijn <a className="underline transition-all duration-300 ease-in-out hover:text-flamingo-pink"
                                 href="https://maps.app.goo.gl/GN6ZEytgzLTTgm7XA">
                                 Springweg
-                            </a> en <a class="underline transition-all duration-300 ease-in-out hover:text-flamingo-pink"
+                            </a> en <a className="underline transition-all duration-300 ease-in-out hover:text-flamingo-pink"
                                 href="https://maps.app.goo.gl/dmx5zfWAiGKvKLdX9">
                                 Hoog Catherijne P1
                             </a>.
                         </p>
                         <p>
-                            Parkeert u bij <span class="text-crimson-blush">Parkbee</span>?
+                            Parkeert u bij <span className="text-crimson-blush">Parkbee</span>?
                             <br />
                             Geef dit aan bij de reservering. U zult een code ontvangen met korting.
                         </p>

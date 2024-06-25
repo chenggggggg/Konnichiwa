@@ -6,11 +6,11 @@ export function FaqCTASection() {
                     よくある質問
                 </h2>
                 <p class="block italic text-sm text-center">(Yoku aru shitsumon)</p>
-                <h2 class="font-black text-2xl text-center">Frequently Asked Questions</h2>
+                <h2 class="font-black text-2xl text-center">Veelgestelde Vragen</h2>
                 <p class="font-body text-center py-5">
-                    If you have more questions, please{' '}
-                    <a class="underline transition ease-in-out hover:text-crimson-blush" href="/contact-us">contact us</a> or visit our{' '}
-                    <a class="underline transition ease-in-out hover:text-crimson-blush" href="/faq">FAQ</a> page.
+                    Heeft u meer vragen, neem {' '}
+                    <a class="underline transition ease-in-out hover:text-crimson-blush" href="/contact-us">contact met ons op</a> of bekijk onze{' '}
+                    <a class="underline transition ease-in-out hover:text-crimson-blush" href="/faq">FAQ</a> pagina.
                 </p>
                 <div class="text-center">
                     <a href="/faq">

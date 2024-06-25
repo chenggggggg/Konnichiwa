@@ -1,6 +1,7 @@
 import { useLocation } from 'preact-iso';
 import konnichiwaLogoBlack from '/images/logo-black.png';
 import konnichiwaLogoWhite from '/images/logo-white.png';
+import { useEffect, useState } from 'preact/hooks';
 
 export function Header() {
     const { url } = useLocation();
@@ -18,6 +19,28 @@ export function Header() {
     };
     
     const isHomePage = url === '/';
+
+    
+    const [hoveredMenu, setHoveredMenu] = useState(null);
+
+    // Book table CTA button
+    const handleBookTableClick = (event) => {
+        event.preventDefault();
+        if (window.FT && window.FT.widgets && window.FT.widgets.get()) {
+            window.FT.widgets.get().open();
+        } else {
+            console.error("Formitable widget not initialized.");
+        }
+    };
+
+    useEffect(() => {
+        // Ensure the Formitable SDK is parsed
+        if (window.FT) {
+            window.FT.parse(() => {
+                console.log('Formitable SDK loaded');
+            });
+        }
+    }, []);
 
     return (
         <header class="absolute top-0 left-0 w-full z-50">
@@ -40,17 +63,19 @@ export function Header() {
                             </svg>
                         </button>
                         <ul class="flex flex-col items-center justify-center h-full">
-                            <li class="py-2"><a href="/sushi-menu" class="px-4 py-2 text-black text-xl" onClick={closeMenu}>Sushi Menu</a></li>
-                            <li class="py-2"><a href="/teppanyaki-menu" class="px-4 py-2 text-black text-xl" onClick={closeMenu}>Teppanyaki Menu</a></li>
+                            <li class="py-2"><a href="/sushi-menu" class="px-4 py-2 text-black text-xl" onClick={closeMenu}>Sushi menu</a></li>
+                            <li class="py-2"><a href="/teppanyaki-menu" class="px-4 py-2 text-black text-xl" onClick={closeMenu}>Teppanyaki menu</a></li>
                             <li class="py-2"><a href="/workshops" class="px-4 py-4 text-black text-xl" onClick={closeMenu}>Workshops</a></li>
-                            <li class="py-2"><a href="/afhaal" class="px-4 py-4 text-black text-xl" onClick={closeMenu}>Afhaal</a></li>
+                            <li class="py-2"><a href="/takeaway" class="px-4 py-4 text-black text-xl" onClick={closeMenu}>Afhaal</a></li>
+                            <li class="py-2"><a href="/reserveren" class="px-4 py-4 text-black text-xl" onClick={handleBookTableClick}>Reserveren</a></li>
                             <li class="py-2"><a href="/about-us" class="px-4 py-4 text-black text-xl" onClick={closeMenu}>Over ons</a></li>
                             <li class="py-2"><a href="/contact-us" class="px-4 py-4 text-black text-xl" onClick={closeMenu}>Contact</a></li>
                             <li class="py-2"><a href="/faq" class="px-4 py-4 text-black text-xl" onClick={closeMenu}>FAQ</a></li>
                         </ul>
                     </div>
                 </div>
-
+ 
+                {/* Desktop navigation */}
                 <div class="hidden sm:flex flex-grow text-right justify-end">
                     <div class="group inline-block relative text-left">
                         <button type="button" class={`block px-4 py-2 ${isHomePage ? 'text-black' : 'text-hinoki-wood'} font-semiBold tracking-tight hover:text-autumn-terra transition-colors duration-300 focus:outline-none flex items-center`}>
@@ -61,18 +86,21 @@ export function Header() {
                         </button>
                         <ul class={`font-regular absolute right-0 w-40 ${isHomePage ? 'bg-hinoki-wood' : 'bg-hinoki-wood'} rounded-sm shadow-lg transform transition-transform duration-150 ease-in-out scale-0 group-hover:scale-100 origin-top z-10`}>
                             <li>
-                                <a href="/sushi-menu" role="menuitem" class="block px-4 py-2 text-sm text-black transition-all duration-300 ease-in-out hover:bg-sakura-pink hover:text-hinoki-wood">Sushi Menu</a>
+                                <a href="/sushi-menu" role="menuitem" class="block px-4 py-2 text-sm text-black transition-all duration-300 ease-in-out hover:bg-sakura-pink hover:text-hinoki-wood">Sushi menu</a>
                             </li>
                             <li>
-                                <a href="/teppanyaki-menu" role="menuitem" class="block px-4 py-2 text-sm text-black transition-all duration-300 ease-in-out hover:bg-sakura-pink hover:text-hinoki-wood">Teppanyaki Menu</a>
+                                <a href="/teppanyaki-menu" role="menuitem" class="block px-4 py-2 text-sm text-black transition-all duration-300 ease-in-out hover:bg-sakura-pink hover:text-hinoki-wood">Teppanyaki menu</a>
                             </li>
                         </ul>
                     </div>
                     <a href="/workshops" class={`block px-4 py-2 ${isHomePage ? 'text-black' : 'text-hinoki-wood'} font-semiBold tracking-tight hover:text-autumn-terra transition-colors duration-300 ${url === '/workshops' ? 'active' : ''}`}>
                         Workshops
                     </a>
-                    <a href="/afhaal" class={`block px-4 py-2 ${isHomePage ? 'text-black' : 'text-hinoki-wood'} font-semiBold tracking-tight hover:text-autumn-terra transition-colors duration-300 ${url === '/afhaal' ? 'active' : ''}`}>
+                    <a href="/takeaway" class={`block px-4 py-2 ${isHomePage ? 'text-black' : 'text-hinoki-wood'} font-semiBold tracking-tight hover:text-autumn-terra transition-colors duration-300 ${url === '/afhaal' ? 'active' : ''}`}>
                         Afhaal
+                    </a>                    
+                    <a onClick={handleBookTableClick} class={`block px-4 py-2 ${isHomePage ? 'text-black' : 'text-hinoki-wood'} font-semiBold tracking-tight hover:text-autumn-terra transition-colors duration-300`} style={{ cursor: 'pointer' }}>
+                        Reserveren
                     </a>
                     <div class="group inline-block relative text-left">
                         <button type="button" class={`block px-4 py-2 ${isHomePage ? 'text-black' : 'text-hinoki-wood'} font-semiBold tracking-tight hover:text-autumn-terra transition-colors duration-300 focus:outline-none flex items-center`}>
