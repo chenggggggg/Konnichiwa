@@ -1,0 +1,120 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@font-face {
+  font-family: 'SawarabiMincho-Regular';
+  src: url('/fonts/SawarabiMincho-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-Thin';
+  src: url('/fonts/NotoSansJP-Thin.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-ExtraLight';
+  src: url('/fonts/NotoSansJP-ExtraLight.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-Light';
+  src: url('/fonts/NotoSansJP-Light.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-Regular';
+  src: url('/fonts/NotoSansJP-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-Medium';
+  src: url('/fonts/NotoSansJP-Medium.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-SemiBold';
+  src: url('/fonts/NotoSansJP-SemiBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-Bold';
+  src: url('/fonts/NotoSansJP-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-ExtraBold';
+  src: url('/fonts/NotoSansJP-ExtraBold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'NotoSansJP-Black';
+  src: url('/fonts/NotoSansJP-Black.ttf') format('truetype');
+}
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+.video-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.video-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(4px); /* Adjust the blur value as needed */
+  z-index: 1;
+}
+
+.video-wrapper video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+
+/* since nested groups are not supported we have to use 
+   regular css for the nested dropdowns 
+*/
+li>ul { 
+  transform: translatex(100%) scale(0); 
+}
+li:hover>ul { 
+  transform: translatex(101%) scale(1); 
+}
+li > button svg { 
+  transform: rotate(-90deg); 
+}
+li:hover > button svg { 
+  transform: rotate(-270deg); 
+}
+
+/* Below styles fake what can be achieved with the tailwind config
+ you need to add the group-hover variant to scale and define your custom
+ min width style.
+ See https://codesandbox.io/s/tailwindcss-multilevel-dropdown-y91j7?file=/index.html
+ for implementation with config file
+*/
+.group:hover .group-hover\:scale-100 { 
+  transform: scale(1); 
+}
+.group:hover .group-hover\:-rotate-180 { 
+  transform: rotate(180deg); 
+}
+.scale-0 { 
+  transform: scale(0); 
+}
+.min-w-32 { 
+  min-width: 8rem; 
+}

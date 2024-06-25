@@ -1,0 +1,15 @@
+/* Menu Link Styling */
+.menu-link {
+    display: flex;
+    justify-content: center; /* Center horizontally */
+    align-items: center; /* Center vertically */
+    flex: 1;
+    transition: flex-grow 0.3s ease-in-out; /* Transition for growing effect */
+    background-size: cover;
+    background-position: center;
+    text-decoration: none; /* Optional: removes underline from links */
+}
+
+.menu-link:hover {
+    flex-grow: 4; /* Grow when hovered */
+}

@@ -1,0 +1,5 @@
+.horizontal-menu.horizontal-menu--desktop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
