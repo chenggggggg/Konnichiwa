@@ -1,0 +1,41 @@
+---
+import PageHero from "../components/PageHero.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout title="About Us | Konnichiwa Utrecht">
+  <main>
+    <PageHero
+      eyebrow="About us"
+      title="A Japanese restaurant shaped by craft, pace, and hospitality."
+      text="Konnichiwa brings sushi, teppanyaki, and a generous dining-room rhythm together near Mariaplaats. The redesign gives the restaurant a quieter, more confident voice online."
+      image="/images/konnichiwa-restaurant-inside.jpg"
+      imageAlt="Interior of Konnichiwa restaurant"
+    />
+
+    <section class="container-page grid gap-12 pb-20 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="eyebrow">Our approach</p>
+        <h2 class="mt-4 text-4xl font-bold">Focused food, warm service, and a room that works for every kind of visit.</h2>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2">
+        <article class="border-t border-black/16 pt-6">
+          <h3 class="text-2xl font-bold">Craft at the center</h3>
+          <p class="mt-3 leading-8 text-black/64">Sushi rice, grill timing, sauces, and knife work are treated as the foundation, not decoration.</p>
+        </article>
+        <article class="border-t border-black/16 pt-6">
+          <h3 class="text-2xl font-bold">Flexible dining</h3>
+          <p class="mt-3 leading-8 text-black/64">The restaurant can handle a casual sushi visit, a long teppanyaki dinner, or a hosted private arrangement.</p>
+        </article>
+        <article class="border-t border-black/16 pt-6">
+          <h3 class="text-2xl font-bold">Utrecht setting</h3>
+          <p class="mt-3 leading-8 text-black/64">A central location makes Konnichiwa easy for work dinners, dates, birthdays, and weekend lunches.</p>
+        </article>
+        <article class="border-t border-black/16 pt-6">
+          <h3 class="text-2xl font-bold">Personal hosting</h3>
+          <p class="mt-3 leading-8 text-black/64">Dietary wishes, group timing, and menu preferences can be discussed before the visit.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

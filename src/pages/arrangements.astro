@@ -1,0 +1,44 @@
+---
+import PageHero from "../components/PageHero.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const arrangements = [
+  ["Group dinner", "Shared sushi starters, teppanyaki courses, dessert, and drinks pacing for larger tables."],
+  ["Private celebration", "A guided menu for birthdays, anniversaries, family dinners, and special nights."],
+  ["Business hosting", "A clear format for client dinners, team meals, and relaxed after-work gatherings."],
+];
+---
+
+<SiteLayout title="Arrangements | Konnichiwa Utrecht">
+  <main>
+    <PageHero
+      eyebrow="Arrangements"
+      title="Group menus and private dining without the guesswork."
+      text="Arrangements give guests a clear route from idea to booking: choose the shape of the evening, share the group size, and let the restaurant tune the details."
+      image="/images/konnichiwa-restaurant-inside-tables.jpg"
+      imageAlt="Dining room tables at Konnichiwa"
+    />
+
+    <section class="container-page grid gap-6 pb-20 md:grid-cols-3">
+      {
+        arrangements.map(([title, text]) => (
+          <article class="bg-rice p-7 image-frame">
+            <h2 class="text-2xl font-bold">{title}</h2>
+            <p class="mt-4 leading-8 text-black/64">{text}</p>
+            <a href="/order-online/" class="mt-7 inline-flex font-bold text-lacquer">Plan this arrangement</a>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="band-dark py-16">
+      <div class="container-page grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
+        <div>
+          <p class="eyebrow text-sake">What we need</p>
+          <h2 class="mt-3 text-3xl font-bold">Date, group size, budget range, dietary wishes, and preferred format.</h2>
+        </div>
+        <a href="/order-online/" class="button-primary">Start request</a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

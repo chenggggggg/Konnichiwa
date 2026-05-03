@@ -1,21 +1,77 @@
 ---
-import "../styles/global.css";
+import PageHero from "../components/PageHero.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const sections = [
+  {
+    name: "Teppanyaki",
+    items: [
+      ["Omakase 3 courses", "Fish, meat, or a balanced combination", "49"],
+      ["Omakase 4 courses", "A longer grill menu with rice and vegetables", "62"],
+      ["Omakase 5 courses", "A complete evening around the teppan", "75"],
+      ["Tasting menu", "Six courses including dessert", "90"],
+    ],
+  },
+  {
+    name: "Sushi",
+    items: [
+      ["Nigiri selection", "Tuna, salmon, hamachi, shrimp, and seasonal cuts", "from 18"],
+      ["Chef's roll set", "A changing selection of maki and house rolls", "from 22"],
+      ["Vegetarian sushi", "Avocado, tamago, cucumber, pickles, and sesame", "from 16"],
+    ],
+  },
+  {
+    name: "Supplements",
+    items: [
+      ["Half lobster", "As a course upgrade", "+8"],
+      ["A5 wagyu", "100g as a final course upgrade", "+27"],
+      ["Dessert add-on", "Pancake, vanilla ice cream, red fruit", "on request"],
+    ],
+  },
+];
 ---
 
-<html lang="nl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Menu | Konnichiwa Utrecht</title>
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  </head>
-  <body class="min-h-screen bg-stone-50 text-stone-950">
-    <main class="mx-auto max-w-5xl px-6 py-16">
-      <a class="text-sm font-bold uppercase text-red-700" href="/">Konnichiwa</a>
-      <h1 class="mt-6 text-4xl font-bold md:text-6xl">Menu redesign draft</h1>
-      <p class="mt-5 max-w-2xl text-lg leading-8 text-stone-700">
-        Use this page to rebuild the long existing menu from the legacy `menu.html` into Astro components.
-      </p>
-    </main>
-  </body>
-</html>
+<SiteLayout title="Menu | Konnichiwa Utrecht">
+  <main>
+    <PageHero
+      eyebrow="Menu"
+      title="Sushi, teppanyaki, and a menu built for sharing."
+      text="The redesigned menu page keeps the restaurant's core structure clear: teppanyaki courses, sushi selections, upgrades, and easy next steps for booking or ordering."
+      image="/images/gallery-item-1.jpg"
+      imageAlt="Sushi plated at Konnichiwa"
+    />
+
+    <section class="container-page grid gap-8 pb-20 lg:grid-cols-3">
+      {
+        sections.map((section) => (
+          <div class="border-t-2 border-lacquer pt-6">
+            <h2 class="text-3xl font-bold">{section.name}</h2>
+            <div class="mt-7 space-y-6">
+              {
+                section.items.map(([name, detail, price]) => (
+                  <article class="grid grid-cols-[1fr_auto] gap-4 border-b border-black/12 pb-5">
+                    <div>
+                      <h3 class="font-bold">{name}</h3>
+                      <p class="mt-2 text-sm leading-6 text-black/62">{detail}</p>
+                    </div>
+                    <p class="font-bold text-lacquer">€ {price}</p>
+                  </article>
+                ))
+              }
+            </div>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="band-dark py-16">
+      <div class="container-page flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p class="eyebrow text-sake">Dietary wishes</p>
+          <h2 class="mt-3 text-3xl font-bold">Tell us about allergies, restrictions, or vegan preferences.</h2>
+        </div>
+        <a href="/order-online/" class="button-primary shrink-0">Reserve a table</a>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

@@ -1,30 +1,77 @@
 ---
-import "../styles/global.css";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const highlights = [
+  {
+    title: "Teppanyaki evenings",
+    text: "A lively counter experience built around seasonal seafood, steak, rice, vegetables, and sharp Japanese sauces.",
+  },
+  {
+    title: "Sushi with intention",
+    text: "Clean cuts, warm rice, balanced toppings, and a menu that works for quick bites or a long table.",
+  },
+  {
+    title: "Private moments",
+    text: "Workshops, group menus, and arrangements shaped for birthdays, teams, families, and client dinners.",
+  },
+];
 ---
 
-<html lang="nl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Konnichiwa Utrecht</title>
-    <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
-  </head>
-  <body class="min-h-screen bg-stone-950 text-stone-50">
-    <main class="mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-6 py-20">
-      <p class="mb-4 text-sm uppercase tracking-[0.18em] text-red-300">Astro + Tailwind ready</p>
-      <h1 class="max-w-3xl text-5xl font-bold leading-tight md:text-7xl">Konnichiwa redesign workspace</h1>
-      <p class="mt-6 max-w-2xl text-lg leading-8 text-stone-300">
-        The original static website is still in the project root. Build the redesign here in Astro using the existing images,
-        fonts, and restaurant content as source material.
-      </p>
-      <div class="mt-10 flex flex-wrap gap-3">
-        <a class="rounded bg-red-600 px-5 py-3 font-bold text-white hover:bg-red-500" href="/menu/">
-          Menu draft
-        </a>
-        <a class="rounded border border-stone-600 px-5 py-3 font-bold text-stone-100 hover:border-stone-300" href="https://github.com/chenggggggg/Konnichiwa">
-          GitHub repo
-        </a>
+<SiteLayout title="Konnichiwa Utrecht | Japanese Restaurant">
+  <main>
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10">
+        <img src="/images/slideshow1.jpg" alt="" class="h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/82 via-black/54 to-black/10"></div>
       </div>
-    </main>
-  </body>
-</html>
+      <div class="container-page grid min-h-[calc(100svh-128px)] items-center py-20 md:min-h-[680px]">
+        <div class="max-w-3xl text-rice">
+          <p class="eyebrow text-sake">Japanese cuisine in Utrecht</p>
+          <h1 class="mt-5 text-6xl font-bold leading-[0.98] md:text-8xl">Konnichiwa</h1>
+          <p class="brush mt-4 text-4xl text-rice/82 md:text-6xl">こんにちは</p>
+          <p class="mt-7 max-w-xl text-lg leading-8 text-rice/78">
+            Sushi, teppanyaki, warm sake, and generous hosting from Mariaplaats. A sharper new digital home for a restaurant built around craft and atmosphere.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href="/menu/" class="button-primary">Explore menu</a>
+            <a href="/order-online/" class="inline-flex min-h-11 items-center rounded border border-white/36 px-5 py-3 font-bold text-white hover:border-white">Book a table</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-page grid gap-10 py-20 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+      <div>
+        <p class="eyebrow">The house style</p>
+        <h2 class="mt-4 text-4xl font-bold md:text-5xl">A calm dining room with a little theatre at the grill.</h2>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-3">
+        {
+          highlights.map((item) => (
+            <article class="border-t border-black/16 pt-5">
+              <h3 class="text-xl font-bold">{item.title}</h3>
+              <p class="mt-3 leading-7 text-black/64">{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="band-dark py-20">
+      <div class="container-page grid gap-10 lg:grid-cols-2 lg:items-center">
+        <img src="/images/konnichiwa-restaurant-inside-teppanyaki.jpg" alt="Teppanyaki counter at Konnichiwa" class="image-frame aspect-[4/3] w-full object-cover" />
+        <div>
+          <p class="eyebrow text-sake">Signature experience</p>
+          <h2 class="mt-4 text-4xl font-bold md:text-5xl">Teppanyaki tasting, sushi, and group menus under one roof.</h2>
+          <p class="mt-5 leading-8 text-rice/75">
+            Come for a focused dinner, a workshop with friends, or an arrangement where everything is handled. The new site structure makes each path easy to find.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="/arrangements/" class="button-primary">View arrangements</a>
+            <a href="/sushi-workshop/" class="inline-flex min-h-11 items-center rounded border border-white/30 px-5 py-3 font-bold text-white hover:border-white">Sushi workshop</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>

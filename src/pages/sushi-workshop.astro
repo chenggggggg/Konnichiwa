@@ -1,0 +1,44 @@
+---
+import PageHero from "../components/PageHero.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const steps = ["Welcome drink and introduction", "Rice, rolling, cutting, and plating", "Make your own sushi selection", "Eat together or combine with dinner"];
+---
+
+<SiteLayout title="Sushi Workshop | Konnichiwa Utrecht">
+  <main>
+    <PageHero
+      eyebrow="Sushi workshop"
+      title="Learn the details behind a clean roll and a confident slice."
+      text="A hands-on sushi workshop for friends, families, teams, and private groups. The page is designed to make the offer clear without turning it into a brochure."
+      image="/images/gallery-item-6.jpg"
+      imageAlt="Sushi workshop ingredients"
+    />
+
+    <section class="container-page grid gap-10 pb-20 lg:grid-cols-[1fr_0.85fr] lg:items-start">
+      <div class="grid gap-5">
+        {
+          steps.map((step, index) => (
+            <article class="grid grid-cols-[3rem_1fr] gap-5 border-t border-black/14 pt-5">
+              <span class="flex h-12 w-12 items-center justify-center rounded bg-lacquer font-bold text-white">{index + 1}</span>
+              <div>
+                <h2 class="text-2xl font-bold">{step}</h2>
+                <p class="mt-2 leading-7 text-black/62">A practical part of the workshop that keeps the group moving and gives everyone something they made themselves.</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+      <aside class="bg-rice p-7 image-frame">
+        <p class="eyebrow">Good for</p>
+        <ul class="mt-5 space-y-3 text-lg font-bold">
+          <li>Team activities</li>
+          <li>Birthdays and private groups</li>
+          <li>Couples and small gatherings</li>
+          <li>Workshop plus dinner arrangements</li>
+        </ul>
+        <a href="/order-online/" class="button-primary mt-8 w-full">Ask about a workshop</a>
+      </aside>
+    </section>
+  </main>
+</SiteLayout>

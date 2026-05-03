@@ -1,0 +1,49 @@
+---
+import PageHero from "../components/PageHero.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const actions = [
+  ["Reserve a table", "Call the restaurant or send a request with date, time, party size, and notes.", "tel:+31302416388", "Call now"],
+  ["Order takeaway", "Use this page as the future hub for online ordering, collection times, and menu availability.", "mailto:info@konnichiwa.nl?subject=Takeaway%20order%20request", "Email order"],
+  ["Group request", "For arrangements or workshops, include date options, guest count, and the kind of evening you want.", "mailto:info@konnichiwa.nl?subject=Group%20request", "Send request"],
+];
+---
+
+<SiteLayout title="Order Online | Konnichiwa Utrecht">
+  <main>
+    <PageHero
+      eyebrow="Order online"
+      title="Reserve, order, or request a private arrangement."
+      text="This page is ready to become the booking and ordering hub. For now it gives guests fast contact routes and keeps future ordering integration contained."
+      image="/images/gallery-item-4.jpg"
+      imageAlt="Sushi platter"
+    />
+
+    <section class="container-page grid gap-6 pb-20 md:grid-cols-3">
+      {
+        actions.map(([title, text, href, label]) => (
+          <article class="flex flex-col bg-rice p-7 image-frame">
+            <h2 class="text-2xl font-bold">{title}</h2>
+            <p class="mt-4 flex-1 leading-8 text-black/64">{text}</p>
+            <a href={href} class="button-primary mt-7">{label}</a>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="container-page pb-20">
+      <div class="grid gap-10 border-t border-black/16 pt-10 md:grid-cols-2">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2 class="mt-3 text-3xl font-bold">Konnichiwa Utrecht</h2>
+          <p class="mt-4 leading-8 text-black/64">Mariaplaats 9, 3511 LH Utrecht</p>
+        </div>
+        <div class="space-y-3 text-lg font-bold">
+          <p><a href="tel:+31302416388" class="hover:text-lacquer">+31 (030) - 241 6388</a></p>
+          <p><a href="mailto:info@konnichiwa.nl" class="hover:text-lacquer">info@konnichiwa.nl</a></p>
+          <p>Mon-Thu 16:00 - 22:00 · Fri-Sun 12:00 - 22:00</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
